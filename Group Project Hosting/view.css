@@ -1,0 +1,119 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #DBD8E3;
+    position: relative;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Place the background behind the content */
+    overflow: hidden;
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #5C5470;
+    padding: 10px 20px;
+}
+
+header .logo {
+    height: 70px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 20px;
+}
+
+.nav-menu li {
+    margin-left: 40px;
+    text-decoration: none;
+    color: #DBD8E3;
+    background-color: #352F44;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #DBD8E3;
+    font-weight: bold;
+    background-color: #352F44;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: #8b849e;
+    text-decoration: none;
+    background-color: #352F44;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.table-container {
+    margin: 20px;
+    padding: 20px;
+    background-color: #352F44;
+    border-radius: 10px;
+}
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.staff-table thead {
+    background-color: #2A2438;
+    color: #DBD8E3;
+}
+
+.staff-table th, .staff-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #dfdde6;
+}
+
+.staff-table tr:nth-child(even) {
+    background-color: rgba(92, 84, 112, 0.8); /* Semi-transparent background */
+}
+
+.staff-table th {
+    background-color: #2A2438;
+    color: #DBD8E3;
+}
+
+button {
+    background-color: #8f82ae;
+    color: #DBD8E3;
+    border: none;
+    padding: 10px 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #a59fb6;
+}

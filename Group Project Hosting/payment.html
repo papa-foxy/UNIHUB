@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Form</title>
+    <link href="payment.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!--<script src="payment.js" defer></script>-->
+</head>
+<body>
+    <a href="../Booking Lot/booking-form.html" class="back-button">&#8592; Back</a>
+    <div class="payment-container">
+        <div class="payTitle">
+            <h1>Payment Form</h1><br>
+        </div>
+
+        <form id="paymentForm" action="payment.php" method="POST">
+            <br>
+            <div>   
+                <label for="cardName">Cardholder Name</label><br>
+                <input type="text" id="cardName" name="cardName" required><br><br>
+            </div>
+            
+            <div>   
+                <label for="cNum">Card Number</label><br>
+                <input type="text" id="cNum" name="cardNum" required><br><br> 
+            </div>
+            
+            <div>
+                <label for="eDate">Expiration Date</label><br>
+                <input type="text" id="eDate" name="exDate" required><br><br>
+            </div>
+            
+            <div>
+                <label for="cPIN">Card PIN</label><br>
+                <input type="text" id="cPIN" name="cardPin" required>
+            </div>
+
+            <div>
+                <br>
+                <label for="paydate">Payment Date</label><br>
+                <input type="date" id="paydate" name="paydate" required><br><br>
+            </div>
+
+            <div class="summary">
+                <p style="font-weight: bold;">Total Amount: 100 Ringgit</p>
+                <input type="hidden" id="totalAmountInput" name="totalAmount" value="100">
+            </div>
+
+            <div>
+                <input type="submit" value="Pay" class="pay-button"> 
+            </div>
+        </form>
+    </div>
+
+    <!-- Popup Notification -->
+    <div id="popupNotification" class="popup">
+        <div class="popup-content">
+            <p>Your booking payment is successfully executed.</p>
+            <button id="closePopup">Close</button>
+        </div>
+    </div>
+</body>
+</html>

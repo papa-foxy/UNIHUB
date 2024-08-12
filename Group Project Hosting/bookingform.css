@@ -1,0 +1,245 @@
+body {
+    font-family: Arial, sans-serif;
+    color: #2A2438;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    position: relative; /* Ensure the background image covers the body */
+}
+
+.unihub-name{
+    padding-left: 110px;
+    position: absolute;
+    font-size: 30px;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: #2a2438;
+    margin-right: 140px;
+}
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header {
+    box-shadow: 0px 0px 10px #2a2438;
+    background-color: #DBD8E3;
+    padding: 10px 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    max-width: 100px;
+    height: auto;
+    margin-right: 20px;
+}
+
+.nav-menu {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    width: 50%;
+}
+
+.nav-menu li {
+    margin: 0px 10px;
+}
+
+.nav-menu li a {
+    justify-content: center;
+    width: 100px;
+    text-decoration: none;
+    color: #DBD8E3;
+    background-color: #352F44;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    display:flex;
+}
+
+.nav-menu li a:hover {
+    background-color: #2A2438;
+}
+
+.container {
+    display: flex;
+    justify-content: flex-start;
+    padding: 140px 20px 20px; /* Adjusted padding to account for header height */
+    flex-wrap: wrap;
+}
+
+.form-container {
+    flex: 1;
+    max-width: 50%; /* Adjust as needed */
+    padding: 20px;
+    background-color: #352F44;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.form-container h1 {
+    margin-top: 0;
+    color: #DBD8E3;
+    text-align: center;
+}
+
+.form-container label {
+    font-weight: bold;
+    color: #DBD8E3;
+}
+
+.form-container input,
+.form-container select {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #5C5470;
+    border-radius: 4px;
+    background-color: #2A2438;
+    color: #DBD8E3;
+}
+.form-container select{
+    width: 98%;
+}
+
+.form-container input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 12px 20px;
+    border-radius: 4px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.form-container input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.correct{
+    color: white;
+    font: bold;
+}
+
+.image-container {
+    position: relative;
+    width: 45%;
+    padding: 20px;
+    margin-left: 20px;
+    box-sizing: border-box;
+    background-color: #352F44;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    align-self: flex-start;
+    overflow: hidden; /* Ensure no overflow */
+}
+
+.decorative-image {
+    width: 100%; /* Ensures the image fills the entire container width */
+    height: 100%; /* Ensures the image fills the entire container height */
+    object-fit: cover; /* Maintains aspect ratio while covering the container */
+    border-radius: 8px; /* Matches the container's border radius */
+}
+
+.image-container p {
+    position: relative;
+    z-index: 1;
+    color: #DBD8E3;
+    background-color: rgba(0, 0, 0, 0.5); /* Background to ensure readability */
+    border-radius: 0 0 8px 8px;
+    margin: 0;
+    padding: 10px;
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        padding: 100px 10px 10px;
+    }
+    
+    .form-container, .image-container {
+        width: 100%;
+        margin: 0 0 20px 0;
+        padding: 20px;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .nav-menu li {
+        margin: 5px 0;
+    }
+    
+    .nav-menu li a {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 100px 10px 10px;
+    }
+    
+    .form-container, .image-container {
+        width: 100%;
+        margin: 0 0 20px 0;
+        padding: 20px;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .nav-menu li {
+        margin: 5px 0;
+    }
+    
+    .nav-menu li a {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .logo {
+        margin-bottom: 10px;
+    }
+    
+    .nav-menu {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .form-container input,
+    .form-container select {
+        width: 100%;
+    }
+}

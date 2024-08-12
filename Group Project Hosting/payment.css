@@ -1,0 +1,203 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #2A2438;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    background-image: url('../Interface Image/background.jpeg'); /* Set the background image */
+    background-size: cover;
+    background-position: center;
+}
+
+.payTitle {
+    background-color: #2A2438;
+    border-radius: 8px;
+    padding-top: 20px;
+    color: #DBD8E3;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 0px; /* Adjust the top margin for better alignment */
+}
+
+.back-button {
+    color: #DBD8E3;
+    text-decoration: none;
+    background-color: #2A2438;
+    padding: 10px;
+    margin: 20px; /* Adjust margin for positioning */
+    margin-top: 10px; /* Ensure top margin for spacing */
+    margin-left: 20px; /* Adjust left margin for spacing */
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    position: absolute; /* Position absolutely */
+    top: 0;
+    left: 0;
+}
+
+.back-button:hover {
+    background-color: #352F44;
+}
+
+
+.payment-container {
+    width: 50%;
+    padding: 20px;
+    background-color: rgba(53, 47, 68, 0.8); /* Semi-transparent background */
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.payment-container .form-group {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.payment-container label {
+    font-weight: bold;
+    color: #DBD8E3;
+    margin-bottom: 5px;
+}
+
+.payment-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #5C5470;
+    border-radius: 8px;
+    background-color: #2A2438;
+    color: #DBD8E3;
+    box-sizing: border-box;
+}
+
+.payment-container input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 14px 24px;
+    border-radius: 8px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.payment-container input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.summary {
+    margin-top: 0px;
+    margin-bottom: 10px;
+    padding: 5px 25px 5px 25px;
+    background-color: #5228bc;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #DBD8E3;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.popup-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+#closePopup {
+    margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .payment-container {
+        width: 60%;
+        margin-top: 100px;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-menu li {
+        margin: 5px 0;
+    }
+
+    .nav-menu li a {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .payment-container {
+        width: 80%;
+        margin-top: 80px;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-menu li {
+        margin: 5px 0;
+    }
+
+    .nav-menu li a {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .nav-menu {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .payment-container {
+        width: 90%;
+        margin-top: 60px;
+    }
+
+    .payment-container input,
+    .payment-container select {
+        width: 100%;
+    }
+}

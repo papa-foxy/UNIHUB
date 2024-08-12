@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Lot Form</title>
+    <link href="bookingform.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="background">
+        <img src="../Interface Image/background.jpeg" alt="backgroundStall" class="backgroundStall">
+    </div>
+    <header>
+        <img src="../Interface Image/unihub-logo.png" alt="Logo" class="logo">
+        <p class="unihub-name">UNIHUB</p>
+        <nav style="padding-right: 40px;">
+            <ul class="nav-menu">
+                <li><a href="../Vendor Page/CSC264_Vendor_Profile_Module_1.html">Profile</a></li>
+                <li><a href="../Vendor help service/VendorHelpService.php?ven_id= + VEN_ID">Help Services</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <div class="form-container">
+            <div class="bookTitle">
+                <h1>Booking Lot Form</h1>
+            </div>
+            
+            <form id="bookingForm" action="addBook.php" method="POST">
+                <input type="hidden" name="id" id="id" :value="VEN_ID" >
+                <div>
+                    <label for="vname">Vendor Name</label><br>
+                    <input type="text" id="vname" name="vname" required><br>
+                </div>
+    
+                <div>
+                    <label for="sname">Shop Name</label><br>
+                    <input type="text" id="sname" name="shopName" required><br>
+                </div>
+                
+                <div>
+                    <label for="type">Shop Type</label><br>
+                    <select id="type" name="ShopType" required>
+                        <option value="" disabled selected>Select Shop Type</option>
+                        <option value="food">Food</option>
+                        <option value="drinks">Drinks</option>
+                        <option value="foodNdrinks">Food and Drinks</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="accessories">Accessories</option>
+                    </select><br>
+                </div>
+                
+                <div>
+                    <label for="address">Address</label><br>
+                    <input type="text" id="address" name="address" required><br>
+                </div>
+                
+                <div>
+                    <label for="lot">Lot No selected</label><br>
+                    <select id="lot" name="lot" required>
+                        <option value="" disabled selected>Select Lot No</option>
+                        <option v-for="lot in lotList" :value="lot.LOT_NO">{{lot.LOT_NO}}</option>
+                    </select>
+                </div>
+
+                <div class = "correct">
+                    <p>*Make sure to fill your information correctly</p> 
+                </div>
+
+                <div>
+                    <input type="submit" value="Submit" class="Submit-button"> 
+                </div>
+            </form>
+        </div>
+
+        <div class="image-container">
+            <img src="../Interface Image/WhatsApp Image 2024-06-30 at 17.04.48.jpeg" alt="Decorative Image" class="decorative-image">
+            <p>*This is the layout that will be available during the event</p>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    lotList: [],
+                    VEN_ID: 0,
+                }
+            },
+            methods: {
+                getLotList(){
+                    var url = 'listBooking.php'; // Update the address link as needed
+                    fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        this.lotList = data;
+                    });
+                },
+            },
+            mounted(){
+                const queryString = window.location.search;
+                console.log(queryString);
+                const urlParams = new URLSearchParams(queryString);
+                var id= urlParams.get('id');
+                this.VEN_ID = id;
+                console.log(id);
+                this.getLotList();
+            }
+        })
+
+        app.mount('#bookingForm');
+    </script>
+    <!-- <script src="bookingform.js"></script>-->
+</body>
+</html>

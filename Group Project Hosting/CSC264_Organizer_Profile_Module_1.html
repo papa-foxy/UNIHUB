@@ -1,0 +1,553 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIHUB Dashboard</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+    
+        body {
+            background-image: url('../Interface Image/background.jpeg');
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+             background-size: 100% 100%;
+             font-family: Arial, sans-serif;
+             color: #dbd8e3;
+            }
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    justify-content: space-between;
+    z-index:1000;
+    padding: 15px 30px;
+    background-color: #DBD8E3;
+    box-shadow: 0px 0px 10px #2a2438;
+    width: 100%;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-picture {
+    max-width: 100px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.unihub-name {
+    padding-left: 110px;
+    position: absolute;
+    font-size: 30px;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: #2a2438;
+    margin-right: 140px;
+}
+
+.nav-container {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-button, .action-button, .dashboard-button, .back-button, .close-button {
+    background-color: #2A2438;
+    color: #dbd8e3;
+    border: 2px solid #dbd8e3;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-button:hover, .action-button:hover, .dashboard-button:hover, .back-button:hover, .close-button:hover {
+    background-color: #2A2438;
+    color: #DBD8E3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.main-content {
+    top: 15%;
+    display: flex;
+    padding: 20px;
+    position: relative;
+    min-height: calc(100vh - 80px);
+}
+
+.sidebar {
+    width: 300px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    height: 100%;
+}
+
+.profile-card {
+    background-color: #352f44;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.license-image {
+    width: 100%;
+    max-width: 200px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.org-name, .license-status {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.edit-profile-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #dbd8e3;
+    text-decoration: none;
+    border: 2px solid #dbd8e3;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.edit-profile-link:hover {
+    background-color: #dbd8e3;
+    color: #2a2438;
+}
+
+.dashboard {
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dashboard-button {
+    font-size: 18px;
+    padding: 15px 30px;
+    background-color: #5c5470;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background-color: #352f44;
+    padding: 30px;
+    border-radius: 15px;
+    width: 95%;
+    height: 90%;
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    background-color: #352f44;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid #dbd8e3;
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.close-button {
+    margin-top: 20px;
+    background-color: #f44336;
+    border-color: #f44336;
+    color: white;
+}
+
+.close-button:hover {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+}
+
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-start;
+}
+
+.action-button {
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex: 1 0 calc(50% - 5px);
+    max-width: calc(50% - 5px);
+}
+
+/* Ensure high visibility of buttons */
+.action-button, .close-button {
+    background-color: #4CAF50; /* Default color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.action-button:hover, .close-button:hover {
+    background-color: #45a049;
+}
+
+.approve { cursor: pointer;background-color: #4CAF50; }
+.disapprove { cursor: pointer;background-color: #f44336; }
+.reset { cursor: pointer;background-color: #2196F3; }
+.delete { cursor: pointer;background-color: #9C27B0; }
+
+.w3-button{
+    background-color: #2A2438;
+    border-radius: 25px;
+    padding: 15px;
+}
+.lot-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+  }
+
+  .remove-lot {
+    background-color: #ff4d4d;
+    color: white;
+    margin-right: 10px;
+  }
+
+  .remove-lot:hover {
+    background-color: #ff1a1a;
+  }
+
+  .add-lot {
+    background-color: #4CAF50;
+    color: white;
+  }
+
+  .add-lot:hover {
+    background-color: #45a049;
+  }
+
+  .lot-button:active {
+    transform: scale(0.95);
+  }
+  .admin-imej{
+    width: 100px;
+    height: 100px;
+  }
+    </style>
+</head>
+
+<body id="myApp">
+
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo-container">
+            <img class="logo-picture" src="unihub-logo.png" alt="Unihub Logo">
+            <h1 class="unihub-name">UNIHUB</h1>
+        </div>
+        <nav class="nav-container">
+            <button class="w3-button" v-on:click="helpOrg()">ORGANIZER SUPPORT</button>
+            <button class="w3-button" v-on:click="logout()">LOGOUT</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!--Profile on left side-->
+        <aside class="sidebar"  v-show="showMenu">
+            <div class="profile-card">
+                <br>
+                <div class="admin-imej">
+                    <img style="width: 100px;height: 100px;margin-left: 75px;" src="admin image.png">
+                </div>
+                <div class="w3-container">
+                    <p style="font-weight: bolder;">{{organizer.ORG_NAME}}</p>
+                </div>
+                <div class="w3-container">
+                    <p>{{organizer.ORG_ADDRESS}}</p>
+                </div>
+                <br>
+                <div>
+                    <a :href="'updateOrg.php?submit=nothing&id_organizer=' + organizer.ORG_ID" class="edit-profile-link">EDIT PROFILE</a>
+    
+                </div>
+                <br>
+            </div>
+        </aside>
+
+        
+         <!-- Dashboard Section -->
+         <section class="dashboard" v-if="showMenu">
+            <button class="dashboard-button" v-on:click="showMenu=false;showStaff=false;showVendor=true;">MANAGE LOT</button>
+            <button class="dashboard-button"v-on:click="showMenu=false;showStaff=true;showVendor=false;">APPROVE STAFF</button>
+        </section>
+       
+
+        <!--dealing staff volunteer application-->
+        <div class="popup" v-show="showStaff">
+            <div class="popup-content">
+                <h2 style="font-weight: bolder;">STAFF APPROVAL</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>NAME</th>
+                        <th>DOB</th>
+                        <th>PHONE</th>
+                        <th>ADDRESS</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="staff in staffList" :key="staff.STAFF_ID">
+                        <td>{{ staff.STAFF_ID }}</td>
+                        <td>{{ staff.STAFF_NAME }}</td>
+                        <td>{{ staff.STAFF_DOB }}</td>
+                        <td>{{ staff.STAFF_PHONENUM }}</td>
+                        <td>{{ staff.STAFF_ADDRESS }}</td>
+                        <td>{{ staff.STAFF_STATUS }}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button v-on:click="approve(staff.STAFF_ID)" class="approve">APPROVE</button>
+                                <button v-on:click="disapprove(staff.STAFF_ID)" class="disapprove">DISAPPROVE</button>
+                                <button v-on:click="reset(staff.STAFF_ID)" class="reset">RESET</button>
+                                <button v-on:click="deleteStaff(staff.STAFF_ID)" class="delete">DELETE</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <button v-on:click="showMenu=true;showStaff=false;" class="close-button">BACK</button>
+            </div> 
+        </div>
+
+        <!--managing staff assigned lot-->
+        <div class="popup" v-show="showVendor">
+
+            <div class="popup-content">
+                <h2 style="font-weight: bolder;">LOT MANAGEMENT</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>LOT NO</th>
+                            <th>VENDOR</th>
+                            <th>SHOP</th>
+                            <th>PAYMENT DATE</th>
+                            <th>TOTAL AMOUNT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="lot in lotList" :key="lot.LOT_NO">
+                            <td>{{ lot.LOT_NO }}</td>
+                            <td>{{ lot.VEN_NAME }}</td>
+                            <td>{{ lot.SHOP_NAME}}</td>
+                            <td>{{ lot.PAYMENT_DATE }}</td>
+                            <td>{{ lot.TOTAL_AMOUNT }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button v-on:click="cancelBooking(lot.LOT_NO)" class="action-button delete">cancel booking</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="action-buttons">
+                    <button class="lot-button remove-lot" v-on:click="removeLot()">REMOVE LOT</button>
+                    <button class="lot-button add-lot" v-on:click="addLot()">ADD LOT</button>
+                </div>
+                <button v-on:click="showMenu=true;showStaff=false;showVendor=false" class="close-button">BACK</button>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+    
+    const app = Vue.createApp({
+        data() {
+            return {
+                message: "Hello World!",
+                showMenu: true,
+                showStaff: false,
+                showVendor: false,
+                staffList: [],
+                organizer: [],
+                vendorList: [],
+                lotList: [],
+            }
+        },
+        methods: {
+            approve(id){
+                console.log(id);
+                var url = 'approveStaff_JSON.php?idStaff=' + id;
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y);this.getStaff()});
+            },
+            disapprove(id){
+                console.log(id);
+                var url = 'disapproveStaff_JSON.php?idStaff=' + id;
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y);this.getStaff()});
+            },
+            reset(id){
+                console.log(id);
+                var url = 'pendingStaff_JSON.php?idStaff=' + id;
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y);this.getStaff()});
+            },
+            deleteStaff(id){
+                console.log(id);
+                var url = 'deleteStaff_JSON.php?idStaff=' + id;
+                fetch(url)
+                .then(x => x.json())
+                .then(y => {console.log(y);this.getStaff()});
+            },
+            /*assignVendor(id){
+                console.log(id);
+            },*/
+            getStaff(){
+                var url = 'listStaff_JSON.php';
+                fetch(url)
+                .then(x => x.json())
+                .then(y => {console.log(y); this.staffList = y;});
+            },
+            getOrganizer(id){
+                console.log(id);
+                var url = 'getOrg_JSON.php?id=' + id;
+                fetch(url)
+                .then(x => x.json())
+                .then(y => {console.log(y); this.organizer = y[0];});
+            },
+            getVendor(){
+                var url = 'listVendor_JSON.php';
+                fetch(url)
+                .then(x => x.json())
+                .then(y => {console.log(y); this.vendorList = y;});
+            },
+            getLotList(){
+                var url = 'listBookingAll_JSON.php';
+                fetch(url)
+                .then(x => x.json())
+                .then(y => {console.log(y); this.lotList = y;});
+            },
+            logout(){
+                    sessionStorage.removeItem("session");
+                    location.href = '../Login Page/LoginSignUp_module.html';
+            },
+            addLot(){
+                var url = 'addLot.php';
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y); this.getLotList()});
+            },
+            removeLot(){
+                var url = 'removeLot.php';
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y); this.getLotList()});
+            },
+            cancelBooking(lotno){
+                var url = 'cancelBooking.php?lotno=' + lotno;
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y); this.getLotList()});
+            },
+            helpOrg(){
+                location.href = '../Organizer Support/updateResponse.html';
+            },
+        },
+        mounted(){
+            this.getStaff();
+            this.getVendor();
+            const queryString = window.location.search;
+            console.log(queryString);
+            const urlParams = new URLSearchParams(queryString);
+            
+            /*var lot= urlParams.get('lot');
+            console.log(lot);
+            if(lot!=null){//redirect from assignVendorLot.php
+                this.showMenu=false;this.showStaff=false;this.showVendor=true;
+            }*/
+            
+
+            console.log(sessionStorage.getItem("session"));
+                if(sessionStorage.getItem("session")==null||sessionStorage.getItem("session").toString()=='null'){
+                    var session= urlParams.get('session');
+                    sessionStorage.setItem('session',session);
+                }
+                console.log(sessionStorage.getItem("session"));
+                var url = 'checkSessionOrg.php?session=' + sessionStorage.getItem("session");
+                fetch(url)
+                .then(x => x.text())
+                .then(y => {console.log(y);
+                            if(y=='0'){
+                                //location.href = 'LoginSignUp_module_final.php';
+                                console.log('fail');
+                            }else{
+                                var id = y;
+                                this.getOrganizer(id);
+                                this.getLotList();
+                            }
+                });
+        }
+    })
+
+    app.mount('#myApp');
+</script>

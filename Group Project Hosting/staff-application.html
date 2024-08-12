@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Application</title>
+    <link href="staff-application.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="../Interface Image/unihub-logo.png" alt="Unihub Logo" class="logo">
+            <p class="unihub-name">UNIHUB</p>
+            <nav>
+                <ul>
+                    <li><a href="../Home Page/Homepage.html">Homepage</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <h1>STAFF APPLICATION</h1>
+    <div class="wrap">
+        <form id="myForm" action="addStaff.php" method="post" onsubmit="return validateForm()">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="fname" name="name">
+            </div>
+            <div> 
+                <label for="phoneNum">Phone Number:</label>
+                <input type="tel" id="phoneNumber" name="phoneNum">
+            </div>
+            <div>
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="Address"> 
+            </div>
+            <div>
+                <label for="dob">Date Of Birth:</label>
+                <input type="date" id="dob" name="DateOfBirth">
+            </div>
+            <div>
+                <label for="dob">Bank Account :</label>
+                <input type="text" id="bacc" name="bankacc">
+            </div>
+            <p>*you will get paid if you are selected as our staff members</p>
+            <div>
+                <input type="submit" value="Submit"> 
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("fname").value;
+            var phoneNumber = document.getElementById("phoneNumber").value;
+            var address = document.getElementById("address").value;
+            var dob = document.getElementById("dob").value;
+            var bankAccount = document.getElementById("bacc").value;
+            
+            if (name === "" || phoneNumber === "" || address === "" || dob === "" || bankAccount === "") {
+                alert("Please fill in all the required information.");
+                return false; // Prevent form submission
+            }
+            
+            if (!confirm("Check your information once again as you can't change it back.")) {
+                return false; // Prevent form submission if user cancels
+            }
+            
+            alert("Application Submits, result will come at anytime.");
+            return true; // Allow form submission
+        }
+    </script>
+</body>
+</html>

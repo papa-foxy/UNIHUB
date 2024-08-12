@@ -1,0 +1,262 @@
+body {
+    background-image: url('WhatsApp\ Image\ 2024-06-29\ at\ 22.37.42.jpeg');
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+    background-size: 100% 100%;
+  }
+.king {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+.back-button {
+    background-color: #e1dbee;
+    position: absolute;
+    z-index: 1;
+    border-radius: 100%;
+    top: 50px;
+    left: 80px;
+    box-shadow: 0px 0px 10px #2a2438
+}
+
+.back-button:hover{
+    box-shadow: 0px 0px 20px #2a2438;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.logo {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+.form-box {
+    z-index: 2;
+    position: relative;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 4.4% auto;
+    width: 20%;
+    background-color: #dbd8e3;
+    padding: 30px 60px 40px 60px;
+    border-radius: 50px;
+    box-shadow: 0px 0px 15px #2a2438;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.button-box {
+    display: flex;
+    justify-content: space-around;
+    width: 250px;
+    height: 50px;
+    background-color: #5c5470;
+    border-radius: 50px;
+    position: relative;
+    margin: 1% auto;
+}
+
+.toggle-btn {
+    transition: 0.5s;
+    content: "";
+    position: absolute;
+    left: 0;
+    background-color: #2a2438;
+    width: 120px;
+    height: 100%;
+    border-radius: 25px;
+}
+
+.radio-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.radio-button {
+    cursor: pointer;
+}
+
+.radio-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#log-in,
+#sign-up {
+    cursor: pointer;
+    position: relative;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: #dbd8e3;
+    border-radius: 35px;
+    padding: 10px;
+    outline: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+
+.login-form {
+    transition: 0.5s;
+    position: relative;
+    top: 25px;
+    justify-content: center;
+    margin: 2% auto;
+}
+
+.signup-form {
+    transition: 0.5s;
+    position: absolute;
+    top: 240px;
+    padding-left: 90px;
+}
+.log-in-button {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.button-62 {
+    background: linear-gradient(to bottom right, #352f44, #5c5470);
+    border: 0;
+    border-radius: 12px;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-block;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 2.5;
+    outline: transparent;
+    padding: 0 1rem;
+    text-align: center;
+    text-decoration: none;
+    transition: box-shadow .2s ease-in-out;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+}
+
+.button-62:not([disabled]):focus {
+    box-shadow: 0 0 .25rem rgba(0, 0, 0, 0.5), -.125rem -.125rem 1rem rgba(18, 8, 10, 0.5), .125rem .125rem 1rem #2a2438;
+}
+
+.button-62:not([disabled]):hover {
+    box-shadow: 0 0 .25rem rgba(0, 0, 0, 0.5), -.125rem -.125rem 1rem rgba(59, 24, 31, 0.5), .125rem .125rem 1rem #2a2438;
+}
+
+.forget-password-pop-up {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.567);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+}
+
+.forget-password-pop-up-background-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 10px #dbd8e3;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #dbd8e3;
+    width: 450px;
+    height: 350px;
+    position: relative;
+}
+
+.forget-password-icon {
+    padding-left: 43%;
+    padding-bottom: 10px;
+    width: 20%;
+}
+
+.reset-password-pop-up {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.567);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+}
+
+.reset-password-pop-up-background {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 10px #dbd8e3;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #dbd8e3;
+    width: 450px;
+    height: 330px;
+    position: relative;
+    top: 0px;
+    padding-bottom: 80px;
+}
+
+#close-button {
+    cursor: pointer;
+    position: absolute;
+    width: 40px;
+    top: 10px;
+    right: 10px;
+}
+
+input[type="password"], input[type="email"], input[type="tel"],input[type = "text"]  {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin: 5px 0;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pop-up {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.567);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+}
+
+.pop-up-background {
+    left: -5px;
+    top: 2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 10px #dbd8e3;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #dbd8e3;
+    width: 450px;
+    height: 550px;
+    position: relative;
+}

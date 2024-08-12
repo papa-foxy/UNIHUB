@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        // scripts.js
+
+        document.addEventListener("DOMContentLoaded", function() {
+        const logo = document.getElementById("logo");
+        const popup = document.getElementById("popup");
+        const closeButton = document.querySelector(".close-button");
+
+        // Show popup when logo is clicked
+        logo.addEventListener("click", function() {
+        popup.style.display = "flex";
+        });
+
+        // Close popup when close button is clicked
+        closeButton.addEventListener("click", function() {
+        popup.style.display = "none";
+        });
+
+            // Close popup when clicking outside the popup content
+            window.addEventListener("click", function(event) {
+                if (event.target === popup) {
+                popup.style.display = "none";
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = [
+                'Images/1.jpeg',
+                'Images/2.jpeg',
+                'Images/3.jpeg',
+                'Images/4.jpeg',
+            ];
+
+            let currentIndex = 0;
+
+            const imgElement = document.getElementById('image');
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+
+            function updateImage() {
+                imgElement.src = images[currentIndex];
+            }
+
+            function showPreviousImage() {
+                currentIndex = (currentIndex > 0) ? currentIndex - 1 : images.length - 1;
+                updateImage();
+            }
+
+            function showNextImage() {
+                currentIndex = (currentIndex < images.length - 1) ? currentIndex + 1 : 0;
+                updateImage();
+            }
+
+            prevButton.addEventListener('click', showPreviousImage);
+            nextButton.addEventListener('click', showNextImage);
+
+            updateImage();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            if (query.length > 0) {
+                fetch(`fetch_hints.php?query=${encodeURIComponent(query)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (Array.isArray(data)) {
+                            displayResults(data);
+                        } else {
+                            console.error('Unexpected data format:', data);
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            } else {
+                searchResults.style.display = 'none';
+            }
+        });
+
+        function displayResults(results) {
+            searchResults.innerHTML = '';
+            if (results.length > 0) {
+                results.forEach(result => {
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `
+                        <strong>${result.SHOP_NAME}</strong> (${result.SHOP_TYPE})<br>
+                        ${result.VEN_NAME} - ${result.VEN_ADDRESS}
+                    `;
+                    div.addEventListener('click', function() {
+                        window.location.href = `vendor_details.php?id=${result.VEN_ID}`;
+                    });
+                    searchResults.appendChild(div);
+                });
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.style.display = 'none';
+            }
+        }
+
+        // Close results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.style.display = 'none';
+            }
+        });
+    });
+
+    
+    </script>
+</head>
+<body>
+    <div class="main-menu-box">
+        <div class="logo-and-search">
+           <!-- Logo -->
+    <img class="logo-picture" src="unihub-logo.png" alt="Unihub Logo" id="logo">
+                
+                <!-- Popup -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-button">&times;</span>
+            <div class="team-members">
+                <div class="member">
+                    <img src="member1.jpg" alt="Member 1">
+                    <p>MUHAMMAD QAYYIM BIN ABD RAZAK (PROJECT MANAGER)</p>
+                </div>
+                <div class="member">
+                    <img src="member2.png" alt="Member 2">
+                    <p>SYAZWAN ZULHILME BIN ZAMRI (FRONT-END DEVELOPER)</p>
+                </div>
+                <div class="member">
+                    <img src="member3.jpg" alt="Member 3">
+                    <p>DANISH HAZIM BIN MOHD ZAHIRULFAIZA (BACK-END DEVELOPER)</p>
+                </div>
+                <div class="member">
+                    <img src="member4.jpg" alt="Member 4">
+                    <p>MUHAMMAD IMRAN AUFA BIN ABDUL RASHID (DEVOPS ENGINEER)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <div class="unihub-name">UNIHUB</div>
+            <div class="search-container">
+                <div class="search-container">
+                    <div class="search-container">
+                        <form action="javascript:void(0);">
+                            <select name="category" class="category-dropdown">
+                                <option value="all">All Categories</option>
+                                <option value="F&B">Food & Beverage</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="Clothes">Clothes</option>
+                                <option value="sport">Sport</option>
+                            </select>
+                            <div class="search-input-container">
+                                <input type="text" id="search-input" class="search-input" placeholder="Search..." autocomplete="off">
+                                <div class="search-results" id="search-results">
+                                    <!-- Results will be populated here -->
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="button-box">
+            <a href="../Login Page/LoginSignUp_module.html"><button class="menu-button">Login</button></a>
+            <a href="../StaffApplication/staff-application.html"><button class="menu-button">Staff Application</button></a>
+        </div>
+    </div>
+
+    <div>
+        <button id="prevButton" class="left-button"><img class="left-button-img" src="chevron.png" alt="Previous"></button>
+        <img id="image" class="img-section" src="" alt="Slideshow Image">
+        <button id="nextButton" class="right-button"><img class="right-button-img" src="chevron.png" alt="Next"></button>
+    </div>
+
+    <div class="information">
+        <h2>About Us</h2>
+        <p style="width: 70%;;">UniHub University offers a transformative educational experience, blending academic excellence with cutting-edge technology and a global perspective. Our eco-friendly campus hosts diverse undergraduate and graduate programs, innovative research opportunities, and community engagement initiatives. With state-of-the-art facilities and a commitment to sustainability, inclusivity, and student success, UniHub prepares graduates to lead in an ever-changing world.</p>
+
+        <div style="display: flex; justify-content: space-around;width: 80%;padding-left: 1%;">
+            <div  style="width: 50px;">
+                <h3>Location:</h3>
+                <p>Jalan Universiti Off, KM 12, Jalan Muar, Kemajuan Tanah Jementah Batu Sebelas, 85000 Segamat, Johor</p>
+            </div>
+            <div style="width: 50px;">
+                <h3>Operating Hours:</h3>
+                <p>Sunday - Thursday, 10.30am - 10pm<br>Friday, Saturday and Eve of Public Holiday, 10.30am - 11pm</p>
+            </div>
+            <div style="width: 50px">
+                <h3>Contact Details:</h3>
+
+
+
+                
+                <p>Email: Leasing@UNIHUB.com<br>Telephone: +65 6688 6001</p>
+            </div>
+        </div>
+
+        <p>© 2024 UNIHUB. All Rights Reserved.</p>
+    </div>
+
+    <div id="search-results" style="background-color: #fff; margin-top: 20px;"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?php
+include 'conn.php';
+
+$idStaff = $_REQUEST['idStaff'];
+$sql= "UPDATE staff SET STAFF_STATUS = 'APPROVED' WHERE STAFF_ID = '$idStaff' ";
+$result=$conn->query($sql);
+echo json_encode($result);
+
+?>

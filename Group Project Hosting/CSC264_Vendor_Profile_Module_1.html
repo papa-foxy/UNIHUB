@@ -1,0 +1,218 @@
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        body {
+            background-image: url(WhatsApp\ Image\ 2024-06-29\ at\ 22.37.42.jpeg);
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+             background-size: 100% 100%;
+             font-family: Arial, sans-serif;
+             color: #dbd8e3;
+            }
+
+    .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #352f44;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo-container {
+    display: flex;
+    align-items: center;
+    }
+
+    .logo-picture {
+    width: 40px;
+    height: auto;
+    margin-right: 15px;
+    }
+
+    .unihub-name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #dbd8e3;
+    letter-spacing: 1px;
+    margin: 0;
+    }
+
+    .nav-container {
+    display: flex;
+    gap: 15px;
+    }
+
+    .nav-button, .action-button, .dashboard-button, .back-button, .close-button {
+    background-color: transparent;
+    color: #dbd8e3;
+    border: 2px solid #dbd8e3;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    }
+
+    .nav-button:hover, .action-button:hover, .dashboard-button:hover, .back-button:hover, .close-button:hover {
+    background-color: #dbd8e3;
+    color: #2a2438;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .license-image {
+    width: 100%;
+    max-width: 200px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    a{
+    display: inline-block;
+    margin-top: 20px;
+    color: #dbd8e3;
+    text-decoration: none;
+    border: 2px solid #dbd8e3;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    }
+    a:hover{
+    background-color: #dbd8e3;
+    color: #2a2438;
+    }
+    </style>
+</head>
+
+<body id="myApp">
+
+     <!-- Header Section -->
+     <header class="header">
+        <div class="logo-container">
+            <img class="logo-picture" src="unihub-logo.png" alt="Unihub Logo">
+            <h1 class="unihub-name">UNIHUB</h1>
+        </div>
+        <nav class="nav-container">
+            <button class="nav-button" v-on:click="helpVen(vendor.VEN_ID)">HELP</button>
+            <button class="nav-button" v-on:click="booking(vendor.VEN_ID)">BOOKING</button>
+            <button class="nav-button" v-on:click="logout()">LOGOUT</button>
+        </nav>
+    </header>
+
+    <div class="w3-container w3-cell-row" style="margin-top: 50px;">
+        <div class="w3-container w3-cell w3-border" >
+            <div class="w3-card-4 " style="width:70%">
+                <header class="w3-container w3-light-grey w3-center">
+                    <img src="../Interface Image/grocery.png" alt="Avatar" class="w3-circl" style="width:60px">
+                </header>
+                <div class="w3-container" style="background-color: #2a2438;">
+
+                    <p>{{vendor.VEN_BUSINESS_LICENSENUM}}</p>
+
+                    <p>{{vendor.VEN_BUSINESS_LICENSENUM}}</p>
+
+                    &nbsp;&nbsp;<a :href="'updateVendor.php?submit=nothing&id_vendor=' + vendor.VEN_ID">EDIT PROFILE</a> 
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="w3-container w3-cell  w3-border" >
+            <div class="w3-container center">
+                <div class="w3-card-4" style="width:100%;">
+                    <header class="w3-container w3-light-grey w3-center" style="font-weight: bolder;height: 25px;">
+                        VENDOR DETAIL
+                    </header>
+                    <div class="w3-container" style="background-color: #2a2438;">
+                        <p style="font-weight: bold;">NAME : {{vendor.VEN_NAME}}</p>
+                        <p style="font-weight: bold;">PHONE NUMBER : {{vendor.VEN_PHONENUM}}</p>
+                        <p style="font-weight: bold;">EMAIL : {{vendor.VEN_EMAIL}}</p>
+                    </div>
+                </div>
+            </div>
+            <br> <br>
+            <div class="w3-container center">
+                <div class="w3-card-4" style="width:100%">
+                    <header class="w3-containe w3-light-grey w3-center" style="font-weight: bolder;height: 25px;">
+                        SHOP DETAIL
+                    </header>
+                    <div class="w3-container" style="background-color: #2a2438;">
+                        <p style="font-weight: bold;">BUSSINESS TYPE : {{vendor.VEN_BUSINESS_TYPE}}</p>
+                        <p style="font-weight: bold;">ADDRESS : {{vendor.VEN_ADDRESS}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    message: "Hello World!",
+                    vendor: [],
+                }
+            },
+            methods: {
+                logout(){
+                    sessionStorage.removeItem("session");
+                    location.href = '../Login Page/LoginSignUp_module.html';
+                },
+                helpVen(id){
+                    console.log(id);
+                    location.href = '../Vendor help service/VendorHelpService.php?ven_id=' + id;
+                },
+                booking(id){
+                    location.href = '../Booking Lot/booking-form.html?id=' + id;
+                },
+            },
+            mounted(){
+                const queryString = window.location.search;
+                console.log(queryString);
+                const urlParams = new URLSearchParams(queryString);
+
+                console.log(sessionStorage.getItem("session"));
+                if(sessionStorage.getItem("session")==null||sessionStorage.getItem("session").toString()=='null'){
+                    var session= urlParams.get('session');
+                    sessionStorage.setItem('session',session);
+                }
+                console.log(sessionStorage.getItem("session"));
+                var url = 'checkSessionVend.php?session=' + sessionStorage.getItem("session");
+                fetch(url)
+                .then(x => x.json())
+                .then(y => {console.log(y);
+                            if(y=='0'){
+                                location.href = 'LoginSignUp_module_final.php';
+                            }else{
+                                var id = y;
+                                console.log(id);
+                                const url = "getVendor_JSON.php?id=" + id;
+                                fetch(url)
+                                .then(x => x.json())
+                                .then(y => {console.log(y);this.vendor=y[0]});
+                                console.log(this.vendor);
+                                
+                            }
+                });
+            }
+        })
+
+        app.mount('#myApp');
+
+</script>
